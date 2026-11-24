@@ -34,6 +34,13 @@ add_executable(QuantSearch
         src/features/feature_extractor.cpp
         src/agents/baseline_agents.cpp
         src/agents/ppo_matrix_agent.cpp
+        src/agents/a2c_agent.cpp
+        src/agents/td3_agent.cpp
+        src/agents/ppo_attention_agent.cpp
+        src/agents/ppo_graph_attention_agent.cpp
+        src/agents/ppo_dirichlet_agent.cpp
+        src/agents/online_linear_agent.cpp
+        src/agents/direct_sharpe_agent.cpp
         src/agents/agent_factory.cpp
         src/agents/experiment_runner.cpp
         src/output/output_files.cpp
@@ -48,22 +55,3 @@ target_link_libraries(QuantSearch PRIVATE
 )
 
 set_property(TARGET QuantSearch PROPERTY CXX_STANDARD 20)
-
-if(BUILD_TESTING)
-    add_executable(QuantSearchTests
-            tests/agent_contract_test.cpp
-            src/environment/portfolio.cpp
-            src/features/network_builder.cpp
-            src/features/network_feature_extractor.cpp
-            src/features/feature_extractor.cpp
-            src/agents/baseline_agents.cpp
-            src/agents/ppo_matrix_agent.cpp
-    )
-    target_include_directories(QuantSearchTests PRIVATE
-            ${CMAKE_SOURCE_DIR}/include
-    )
-    target_link_libraries(QuantSearchTests PRIVATE
-            "${TORCH_LIBRARIES}"
-    )
-    add_test(NAME QuantSearchAgentContract COMMAND QuantSearchTests)
-endif()

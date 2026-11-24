@@ -1,0 +1,35 @@
+{
+	"hooks": {
+		"PreToolUse": [
+			{
+				"matcher": "run_command|read_file|edit_file|write_file",
+				"hooks": [
+					{
+						"type": "command",
+						"command": "/home/antonio/Codes/QuantSearch/cpp/.agents/hooks/pre_safety.sh"
+					}
+				]
+			},
+			{
+				"matcher": "run_command|read_file",
+				"hooks": [
+					{
+						"type": "command",
+						"command": "/home/antonio/Codes/QuantSearch/cpp/.agents/hooks/pre_graphify.sh"
+					}
+				]
+			}
+		],
+		"PostToolUse": [
+			{
+				"matcher": "edit_file|write_file|run_command",
+				"hooks": [
+					{
+						"type": "command",
+						"command": "/home/antonio/Codes/QuantSearch/cpp/.agents/hooks/post_format.sh"
+					}
+				]
+			}
+		]
+	}
+}

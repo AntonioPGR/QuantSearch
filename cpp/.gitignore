@@ -1,0 +1,8 @@
+_logs/
+_results/
+_plots/
+graphify-out/
+src/graphify-out/
+build/
+cmake-build-debug/
+.venv/

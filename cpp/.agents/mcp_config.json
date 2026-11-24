@@ -1,0 +1,12 @@
+{
+	"mcpServers": {
+		"graphify": {
+			"command": "/home/antonio/Codes/QuantSearch/cpp/.venv/bin/python",
+			"args": [
+				"-m",
+				"graphify.serve",
+				"/home/antonio/Codes/QuantSearch/cpp/src/graphify-out/graph.json"
+			]
+		}
+	}
+}

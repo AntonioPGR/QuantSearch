@@ -8,8 +8,7 @@ namespace quantsearch {
 
 class PPOAgent : public TrainableAgent {
 public:
-	PPOAgent(std::string name, std::size_t stock_count,
-	         std::vector<std::string> matrix_features, bool convolutional);
+	PPOAgent(std::string name, std::size_t stock_count, std::vector<std::string> matrix_features, bool convolutional);
 	~PPOAgent() override;
 
 	const std::string& name() const override;

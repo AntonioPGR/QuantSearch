@@ -17,15 +17,14 @@ std::vector<std::string> splitCsvLine(const std::string& line) {
 	std::vector<std::string> fields;
 	std::stringstream stream(line);
 	std::string field;
-	while (std::getline(stream, field, ',')) fields.push_back(field);
+	while (std::getline(stream, field, ','))
+		fields.push_back(field);
 	return fields;
 }
 
 } // namespace
 
-TradingEnv::TradingEnv() {
-	loadData();
-}
+TradingEnv::TradingEnv() { loadData(); }
 
 std::filesystem::path TradingEnv::findWorkspaceRoot() {
 	auto directory = std::filesystem::current_path();
@@ -101,9 +100,7 @@ void TradingEnv::reset(int start_step, int end_step) {
 	window_end_ = end_step;
 }
 
-bool TradingEnv::terminated() const {
-	return current_step_ >= window_end_ - 1;
-}
+bool TradingEnv::terminated() const { return current_step_ >= window_end_ - 1; }
 
 void TradingEnv::advance() {
 	if (terminated()) throw std::logic_error("Cannot advance a terminated trading window");
@@ -128,36 +125,20 @@ Matrix TradingEnv::getVolumeObservation() const {
 	return observation;
 }
 
-const Vector& TradingEnv::currentPrices() const {
-	return closes_.at(static_cast<std::size_t>(current_step_));
-}
+const Vector& TradingEnv::currentPrices() const { return closes_.at(static_cast<std::size_t>(current_step_)); }
 
-const Vector& TradingEnv::nextPrices() const {
-	return closes_.at(static_cast<std::size_t>(current_step_ + 1));
-}
+const Vector& TradingEnv::nextPrices() const { return closes_.at(static_cast<std::size_t>(current_step_ + 1)); }
 
-const std::string& TradingEnv::currentDate() const {
-	return dates_.at(static_cast<std::size_t>(current_step_));
-}
+const std::string& TradingEnv::currentDate() const { return dates_.at(static_cast<std::size_t>(current_step_)); }
 
-const std::vector<std::string>& TradingEnv::stockNames() const {
-	return stock_names_;
-}
+const std::vector<std::string>& TradingEnv::stockNames() const { return stock_names_; }
 
-int TradingEnv::firstUsableDay() const {
-	return Config::OBS_LEN;
-}
+int TradingEnv::firstUsableDay() const { return Config::OBS_LEN; }
 
-int TradingEnv::totalDays() const {
-	return static_cast<int>(dates_.size());
-}
+int TradingEnv::totalDays() const { return static_cast<int>(dates_.size()); }
 
-int TradingEnv::currentStep() const {
-	return current_step_;
-}
+int TradingEnv::currentStep() const { return current_step_; }
 
-std::size_t TradingEnv::stockCount() const {
-	return stock_names_.size();
-}
+std::size_t TradingEnv::stockCount() const { return stock_names_.size(); }
 
 } // namespace quantsearch

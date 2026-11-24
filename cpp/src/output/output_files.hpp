@@ -36,14 +36,16 @@ public:
 	~OutputFiles();
 
 	void writeResults(const std::string& date, const std::vector<AgentResult>& results);
+	const std::string& runTimestamp() const { return run_timestamp_; }
 
 	std::ofstream training_log;
-	std::ofstream result_csv;
 
 private:
 	static std::filesystem::path findWorkspaceRoot();
 	static std::string timestamp();
 
+	std::string run_timestamp_;
+	std::vector<std::ofstream> agent_csvs_;
 	std::unique_ptr<TeeBuffer> tee_buffer_;
 	std::streambuf* original_cout_buffer_ = nullptr;
 	std::vector<std::string> agent_names_;

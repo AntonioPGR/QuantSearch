@@ -24,22 +24,22 @@ AgentInput FeatureExtractor::extract(const Matrix& prices, const Matrix& volumes
 		}
 	}
 	if (prices.size() > 1) {
-		for (double& value : price_returns) value /= static_cast<double>(prices.size() - 1);
+		for (double& value : price_returns)
+			value /= static_cast<double>(prices.size() - 1);
 	}
-	for (double& value : average_volume) value /= static_cast<double>(volumes.size());
+	for (double& value : average_volume)
+		value /= static_cast<double>(volumes.size());
 
-	return {
-		{"close_prices", prices},
-		{"volumes", volumes},
-		{"price_network", price_network},
-		{"volume_network", volume_network},
-		{"price_node_features", NetworkFeatureExtractor::extractNodeLevelFeatures(price_network)},
-		{"volume_node_features", NetworkFeatureExtractor::extractNodeLevelFeatures(volume_network)},
-		{"price_link_features", NetworkFeatureExtractor::extractLinkLevelFeatures(price_network)},
-		{"volume_link_features", NetworkFeatureExtractor::extractLinkLevelFeatures(volume_network)},
-		{"average_price_returns", std::move(price_returns)},
-		{"average_volume", std::move(average_volume)}
-	};
+	return {{"close_prices", prices},
+	        {"volumes", volumes},
+	        {"price_network", price_network},
+	        {"volume_network", volume_network},
+	        {"price_node_features", NetworkFeatureExtractor::extractNodeLevelFeatures(price_network)},
+	        {"volume_node_features", NetworkFeatureExtractor::extractNodeLevelFeatures(volume_network)},
+	        {"price_link_features", NetworkFeatureExtractor::extractLinkLevelFeatures(price_network)},
+	        {"volume_link_features", NetworkFeatureExtractor::extractLinkLevelFeatures(volume_network)},
+	        {"average_price_returns", std::move(price_returns)},
+	        {"average_volume", std::move(average_volume)}};
 }
 
 } // namespace quantsearch

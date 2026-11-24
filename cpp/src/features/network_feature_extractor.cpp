@@ -76,7 +76,8 @@ Matrix NetworkFeatureExtractor::extractNodeLevelFeatures(const Matrix& graph) {
 	}
 	for (std::size_t i = 0; i < n; ++i) {
 		double neighbor_degree = 0.0;
-		for (std::size_t j : neighbors[i]) neighbor_degree += features[j][0];
+		for (std::size_t j : neighbors[i])
+			neighbor_degree += features[j][0];
 		if (features[i][0] > 0.0) features[i][2] = neighbor_degree / features[i][0];
 		if (features[i][1] > 0.0) features[i][3] = features[i][0] / features[i][1];
 	}
@@ -104,14 +105,18 @@ Matrix NetworkFeatureExtractor::extractNodeLevelFeatures(const Matrix& graph) {
 			Vector next(n, 0.0);
 			double norm = 0.0;
 			for (std::size_t i = 0; i < n; ++i) {
-				for (std::size_t j : neighbors[i]) next[i] += eigenvector[j];
+				for (std::size_t j : neighbors[i])
+					next[i] += eigenvector[j];
 				norm += next[i] * next[i];
 			}
 			norm = std::sqrt(norm);
-			if (norm > 0.0) for (double& value : next) value /= norm;
+			if (norm > 0.0)
+				for (double& value : next)
+					value /= norm;
 			eigenvector = std::move(next);
 		}
-		for (std::size_t i = 0; i < n; ++i) features[i][6] = eigenvector[i];
+		for (std::size_t i = 0; i < n; ++i)
+			features[i][6] = eigenvector[i];
 	}
 
 	for (std::size_t i = 0; i < n; ++i) {
@@ -133,7 +138,8 @@ Matrix3D NetworkFeatureExtractor::extractLinkLevelFeatures(const Matrix& graph) 
 	Matrix3D features(n, Matrix(n, Vector(linkFeatureCount, 0.0)));
 	const auto neighbors = neighborsOf(graph);
 	Vector degree(n, 0.0);
-	for (std::size_t i = 0; i < n; ++i) degree[i] = static_cast<double>(neighbors[i].size());
+	for (std::size_t i = 0; i < n; ++i)
+		degree[i] = static_cast<double>(neighbors[i].size());
 	const Paths paths = shortestPaths(graph);
 
 	for (std::size_t i = 0; i < n; ++i) {
@@ -162,10 +168,10 @@ Matrix3D NetworkFeatureExtractor::extractLinkLevelFeatures(const Matrix& graph) 
 				for (std::size_t source = 0; source < n; ++source) {
 					for (std::size_t target = 0; target < n; ++target) {
 						if (source == target || !std::isfinite(paths.distance[source][target]) ||
-						    paths.count[source][target] == 0.0) continue;
+						    paths.count[source][target] == 0.0)
+							continue;
 						if (paths.distance[source][i] + 1.0 + paths.distance[j][target] == paths.distance[source][target]) {
-							edge_betweenness += paths.count[source][i] * paths.count[j][target] /
-							                    paths.count[source][target];
+							edge_betweenness += paths.count[source][i] * paths.count[j][target] / paths.count[source][target];
 						}
 					}
 				}
