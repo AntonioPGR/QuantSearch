@@ -25,7 +25,7 @@ struct Config {
 	static constexpr bool TWO_SIDED_TRADING_TAX = true;
 	// 2) Profit / capital-gains tax rate applied to positive net earnings (amount earned), e.g. 0.15 = 15%.
 	//    When PROFIT_TAX_USE_LOSS_CARRYFORWARD is true, losses offset future gains above the high-water mark.
-	static constexpr double PROFIT_TAX_RATE = 0.0;
+	static constexpr double PROFIT_TAX_RATE = 0.01;
 	static constexpr bool PROFIT_TAX_USE_LOSS_CARRYFORWARD = true;
 
 	static constexpr int CLOSE_COLUMN = 1;

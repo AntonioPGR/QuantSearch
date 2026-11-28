@@ -121,6 +121,12 @@ def compute_metrics(money: np.ndarray, avg_daily_turnover: float = 0.0) -> dict[
 	gains = float(np.sum(r[r > 0]))
 	losses = float(np.abs(np.sum(r[r < 0])))
 	profit_factor = float(gains / losses) if losses > 1e-12 else 0.0
+	with np.errstate(divide="ignore", invalid="ignore"):
+		log_r = np.diff(np.log(np.where(money > 0, money, np.nan)))
+	log_r = log_r[np.isfinite(log_r)]
+	mean_log = float(np.mean(log_r)) if len(log_r) > 0 else 0.0
+	std_log = float(np.std(log_r, ddof=1)) if len(log_r) > 1 else 0.0
+	log_sharpe = float(mean_log / std_log) if std_log > 1e-12 else 0.0
 	return {
 		"total_return": total_return,
 		"cagr": cagr,
@@ -134,7 +140,97 @@ def compute_metrics(money: np.ndarray, avg_daily_turnover: float = 0.0) -> dict[
 		"profit_factor": profit_factor,
 		"ulcer_index": ulcer_index,
 		"turnover": avg_daily_turnover * 252.0,
+		"mean_log_return": mean_log,
+		"std_log_return": std_log,
+		"log_sharpe": log_sharpe,
+		"ann_mean_log_return": mean_log * 252.0,
+		"ann_std_log_return": std_log * float(np.sqrt(252.0)),
+		"ann_log_sharpe": log_sharpe * float(np.sqrt(252.0)),
 	}
+
+
+LOG_METRIC_KEYS = [
+	"mean_log_return",
+	"std_log_return",
+	"log_sharpe",
+	"ann_mean_log_return",
+	"ann_std_log_return",
+	"ann_log_sharpe",
+]
+
+
+def save_risk_return_scatter(
+	metrics_rows: list[dict[str, object]],
+	x_key: str,
+	y_key: str,
+	ratio_key: str,
+	scale: float,
+	iso_slopes: list[tuple[float, str, str]],
+	title: str,
+	xlabel: str,
+	ylabel: str,
+	legend_title: str,
+	ratio_fmt: str,
+	out_path: Path,
+) -> None:
+	"""One point per agent: (x_key, y_key) * scale, ranked by ratio_key, with iso-ratio lines y = k*x."""
+	markers = ["o", "s", "^", "D", "v", "P", "X", "*", "<", ">", "h", "p", "d", "8"]
+	fig, ax = plt.subplots(figsize=(12, 6.5))
+	xs = [float(row[x_key]) * scale for row in metrics_rows]
+	ys = [float(row[y_key]) * scale for row in metrics_rows]
+	max_x = max(xs) * 1.15 if xs and max(xs) > 0 else 1.0
+	x_grid = np.linspace(0.0, max_x, 100)
+	line_handles = []
+	for slope, line_color, label in iso_slopes:
+		(line_h,) = ax.plot(
+			x_grid, slope * x_grid, linestyle="--", linewidth=1.5, color=line_color, alpha=0.85, label=label
+		)
+		line_handles.append(line_h)
+	ax.axhline(0.0, color="black", linewidth=0.8)
+
+	sorted_rows = sorted(enumerate(metrics_rows), key=lambda item: float(item[1][ratio_key]), reverse=True)
+	point_handles = []
+	for idx, row in sorted_rows:
+		sc = ax.scatter(
+			float(row[x_key]) * scale,
+			float(row[y_key]) * scale,
+			color=PALETTE[idx % len(PALETTE)],
+			marker=markers[idx % len(markers)],
+			edgecolor="black",
+			linewidth=0.6,
+			s=95,
+			zorder=5,
+			label=f"{row['strategy_name']} ({float(row[ratio_key]):{ratio_fmt}})",
+		)
+		point_handles.append(sc)
+
+	# Annotate only well-separated points directly; full ranked list lives in the right legend
+	placed: list[tuple[float, float]] = []
+	y_span = (max(ys) - min(ys)) if ys else 1.0
+	x_thresh = max_x * 0.06
+	y_thresh = max(y_span * 0.06, 1e-12)
+	for idx, row in sorted_rows:
+		xv = float(row[x_key]) * scale
+		yv = float(row[y_key]) * scale
+		if all(abs(xv - px) > x_thresh or abs(yv - py) > y_thresh for px, py in placed):
+			ax.annotate(
+				f"{row['strategy_name']} ({float(row[ratio_key]):{ratio_fmt}})",
+				(xv, yv),
+				xytext=(6, 4),
+				textcoords="offset points",
+				fontsize=7.5,
+			)
+			placed.append((xv, yv))
+
+	ax.set_title(title)
+	ax.set_xlabel(xlabel)
+	ax.set_ylabel(ylabel)
+	line_legend = ax.legend(handles=line_handles, loc="upper left", fontsize=8.5, title="Iso-ratio")
+	ax.add_artist(line_legend)
+	ax.legend(handles=point_handles, loc="center left", bbox_to_anchor=(1.02, 0.5), fontsize=8, title=legend_title)
+	fig.tight_layout()
+	fig.savefig(out_path, bbox_inches="tight")
+	plt.close(fig)
 
 
 def compute_worst_drawdown(dates: pd.Series, money: np.ndarray) -> dict[str, object]:
@@ -348,6 +444,7 @@ def generate_plots(run_id: str, run_dir: Path, plots_root: Path, results_dir: Pa
 				"profit_factor": m["profit_factor"],
 				"ulcer_index": m["ulcer_index"],
 				"turnover": m["turnover"],
+				**{k: m[k] for k in LOG_METRIC_KEYS},
 				"notes": "",
 			}
 		)
@@ -485,81 +582,37 @@ def generate_plots(run_id: str, run_dir: Path, plots_root: Path, results_dir: Pa
 		sharey=False,
 	)
 
-	# 5. Risk-Return Scatter (Mean Return vs Std Dev / colored iso-Sharpe lines)
+	# 5. Risk-Return Scatters on daily log returns: whole series -> one (std, mean) point per agent
 	if metrics_rows:
-		markers = ["o", "s", "^", "D", "v", "P", "X", "*", "<", ">", "h", "p", "d", "8"]
-		fig, ax = plt.subplots(figsize=(12, 6.5))
-		vols = [float(row["ann_volatility"]) * 100.0 for row in metrics_rows]
-		max_vol = max(vols) * 1.15 if vols else 30.0
-		x_grid = np.linspace(0.0, max_vol, 100)
-		line_handles = []
-		for sr, line_color in SHARPE_LINE_STYLES:
-			(line_h,) = ax.plot(
-				x_grid,
-				sr * x_grid,
-				linestyle="--",
-				linewidth=1.5,
-				color=line_color,
-				alpha=0.85,
-				label=f"Sharpe = {sr}",
-			)
-			line_handles.append(line_h)
-
-		sorted_rows = sorted(
-			enumerate(metrics_rows),
-			key=lambda item: float(item[1]["sharpe"]),
-			reverse=True,
+		sqrt252 = float(np.sqrt(252.0))
+		save_risk_return_scatter(
+			metrics_rows,
+			x_key="ann_std_log_return",
+			y_key="ann_mean_log_return",
+			ratio_key="ann_log_sharpe",
+			scale=100.0,
+			iso_slopes=[(sr, color, f"Sharpe = {sr}") for sr, color in SHARPE_LINE_STYLES],
+			title=f"Annualized Mean Log Return vs. Std Dev ({run_id})",
+			xlabel="Annualized Std Dev of Daily Log Return (%)",
+			ylabel="Annualized Mean Daily Log Return (%)",
+			legend_title="Agents (ann. mean/std)",
+			ratio_fmt=".3f",
+			out_path=out_dir / "sharpe_scatter.png",
 		)
-		point_handles = []
-		for idx, row in sorted_rows:
-			xv = float(row["ann_volatility"]) * 100.0
-			yv = float(row["ann_mean_return"]) * 100.0
-			sc = ax.scatter(
-				xv,
-				yv,
-				color=PALETTE[idx % len(PALETTE)],
-				marker=markers[idx % len(markers)],
-				edgecolor="black",
-				linewidth=0.6,
-				s=95,
-				zorder=5,
-				label=f"{row['strategy_name']} ({float(row['sharpe']):.3f})",
-			)
-			point_handles.append(sc)
-
-		# Annotate only well-separated points directly; full ranked list lives in the right legend
-		placed: list[tuple[float, float]] = []
-		y_span = max((float(r["ann_mean_return"]) * 100.0 for r in metrics_rows), default=1.0)
-		x_thresh = max_vol * 0.06
-		y_thresh = max(y_span * 0.06, 0.8)
-		for idx, row in sorted_rows:
-			xv = float(row["ann_volatility"]) * 100.0
-			yv = float(row["ann_mean_return"]) * 100.0
-			if all(abs(xv - px) > x_thresh or abs(yv - py) > y_thresh for px, py in placed):
-				ax.annotate(
-					f"{row['strategy_name']} ({float(row['sharpe']):.2f})",
-					(xv, yv),
-					xytext=(6, 4),
-					textcoords="offset points",
-					fontsize=7.5,
-				)
-				placed.append((xv, yv))
-
-		ax.set_title(f"Annualized Mean Return vs. Std Dev ({run_id})")
-		ax.set_xlabel("Annualized Volatility / Std Dev (%)")
-		ax.set_ylabel("Annualized Mean Return (%)")
-		line_legend = ax.legend(handles=line_handles, loc="upper left", fontsize=8.5, title="Iso-Sharpe")
-		ax.add_artist(line_legend)
-		ax.legend(
-			handles=point_handles,
-			loc="center left",
-			bbox_to_anchor=(1.02, 0.5),
-			fontsize=8,
-			title="Agents (Sharpe)",
+		save_risk_return_scatter(
+			metrics_rows,
+			x_key="std_log_return",
+			y_key="mean_log_return",
+			ratio_key="log_sharpe",
+			scale=1.0,
+			iso_slopes=[(sr / sqrt252, color, f"mean/std = {sr / sqrt252:.4f}") for sr, color in SHARPE_LINE_STYLES],
+			title=f"Mean / Std of Daily Log Return ({run_id})",
+			xlabel="std(daily log return)",
+			ylabel="mean(daily log return)",
+			legend_title="Agents (mean/std)",
+			ratio_fmt=".4f",
+			out_path=out_dir / "sharpe_scatter_daily.png",
 		)
-		fig.tight_layout()
-		fig.savefig(out_dir / "sharpe_scatter.png", bbox_inches="tight")
-		plt.close(fig)
 
 		summary_df = pd.DataFrame(metrics_rows)
 		summary_df.to_csv(out_dir / "metrics_summary.csv", index=False)
@@ -592,6 +645,7 @@ def generate_plots(run_id: str, run_dir: Path, plots_root: Path, results_dir: Pa
 							"profit_factor",
 							"ulcer_index",
 							"turnover",
+							*LOG_METRIC_KEYS,
 						]
 					},
 					"portfolio_structure": portfolio_stats_map[str(row["strategy_name"])],
