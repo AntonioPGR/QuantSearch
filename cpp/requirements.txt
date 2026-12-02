@@ -13,3 +13,5 @@ scipy>=1.14.0
 six==1.17.0
 ruff
 graphifyy @ git+https://github.com/Graphify-Labs/graphify.git
+yfinance>=1.0.0
+requests>=2.32.0

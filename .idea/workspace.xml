@@ -1,0 +1,281 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="ALL" />
+  </component>
+  <component name="BackendCodeEditorMiscSettings">
+    <option name="/Default/Housekeeping/FeatureSuggestion/FeatureSuggestionManager/DisabledSuggesters/=SwitchToGoToActionSuggester/@EntryIndexedValue" value="true" type="bool" />
+    <option name="/Default/Housekeeping/LiveTemplatesHousekeeping/HotspotSessionHintIsShown/@EntryValue" value="true" type="bool" />
+    <option name="/Default/Housekeeping/OptionsDialog/SelectedPageId/@EntryValue" value="CppIncludesOrderOptions" type="string" />
+  </component>
+  <component name="CMakePresetLoader">{
+  &quot;useNewFormat&quot;: true
+}</component>
+  <component name="CMakeProjectFlavorService">
+    <option name="flavorId" value="CMakePlainProjectFlavor" />
+  </component>
+  <component name="CMakeReloadState">
+    <option name="reloaded" value="true" />
+  </component>
+  <component name="CMakeRunConfigurationManager">
+    <generated />
+  </component>
+  <component name="CMakeSettings">
+    <configurations>
+      <configuration PROFILE_NAME="Debug" ENABLED="true" CONFIG_NAME="Debug" />
+    </configurations>
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="855f448b-3b8e-4212-b232-4fc1471a61f6" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/cpp/.idea/editor.xml" beforeDir="false" afterPath="$PROJECT_DIR$/cpp/.idea/editor.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cpp/.idea/inspectionProfiles/Project_Default.xml" beforeDir="false" afterPath="$PROJECT_DIR$/cpp/.idea/inspectionProfiles/Project_Default.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cpp/src/main.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/cpp/src/main.cpp" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="ClangdSettings">
+    <option name="formatViaClangd" value="false" />
+  </component>
+  <component name="EmbeddingIndexingInfo">
+    <option name="cachedIndexableFilesCount" value="9846" />
+    <option name="fileBasedEmbeddingIndicesEnabled" value="true" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Python Script" />
+        <option value="CMakeLists.txt" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {}
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;git@github.com:AntonioPGR/QuantSearch.git&quot;,
+    &quot;accountId&quot;: &quot;42f0966c-99f3-464d-b6d1-0e52553a2ed2&quot;
+  }
+}</component>
+  <component name="MacroExpansionManager">
+    <option name="directoryName" value="d0aMNsw9" />
+  </component>
+  <component name="McpProjectServerCommands">
+    <commands />
+    <urls />
+  </component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="1.7771363266238154" />
+      <entry key="MS500" value="3.875583600467888" />
+      <entry key="S2" value="5.690528573980185" />
+      <entry key="S5" value="7.37346731640091" />
+      <entry key="S10" value="8.98849361381146" />
+      <entry key="S30" value="12.500050411397565" />
+      <entry key="S60" value="15.324079042471253" />
+      <entry key="M2" value="17.652665415461662" />
+      <entry key="M5" value="19.931210876849015" />
+      <entry key="M10" value="28.35977236857533" />
+      <entry key="M15" value="44.811547436043035" />
+      <entry key="M30" value="115.77877166189039" />
+      <entry key="H1" value="281.97269143797774" />
+      <entry key="H2" value="618.841914952809" />
+      <entry key="H4" value="1173.492343162016" />
+      <entry key="D1" value="2451.8016839121324" />
+      <entry key="W1" value="2838.2846917228817" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="3.463850286857941E-259" />
+      <entry key="S5" value="4.128861634134507E-104" />
+      <entry key="S10" value="2.039915877941211E-52" />
+      <entry key="S30" value="6.806219354113525E-18" />
+      <entry key="S60" value="3.3880537815200957E-9" />
+      <entry key="M2" value="8.168755128105464E-5" />
+      <entry key="M5" value="0.04688610420396784" />
+      <entry key="M10" value="0.5551197337691666" />
+      <entry key="M15" value="1.5493960556019555" />
+      <entry key="M30" value="6.840399964482929" />
+      <entry key="H1" value="22.28780750776628" />
+      <entry key="H2" value="53.41773274310593" />
+      <entry key="H4" value="97.90448855761609" />
+      <entry key="D1" value="187.72263825947556" />
+      <entry key="W1" value="213.30366268347254" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="1.72671453503791" />
+      <entry key="MS500" value="3.8154585802019083" />
+      <entry key="S2" value="5.592484038562517" />
+      <entry key="S5" value="7.309031463858978" />
+      <entry key="S10" value="8.94949452475708" />
+      <entry key="S30" value="12.484774695520194" />
+      <entry key="S60" value="15.315947918239225" />
+      <entry key="M2" value="17.648512397312757" />
+      <entry key="M5" value="19.976095493068122" />
+      <entry key="M10" value="28.911351979442156" />
+      <entry key="M15" value="46.35480233856157" />
+      <entry key="M30" value="122.6062987812091" />
+      <entry key="H1" value="304.23966323220355" />
+      <entry key="H2" value="672.234779022813" />
+      <entry key="H4" value="1271.3744698881826" />
+      <entry key="D1" value="2639.5173974720838" />
+      <entry key="W1" value="3051.587237789842" />
+    </decayedShown>
+  </component>
+  <component name="ProjectApplicationVersion">
+    <option name="ide" value="CLion" />
+    <option name="majorVersion" value="2026" />
+    <option name="minorVersion" value="2.2" />
+    <option name="productBranch" value="Classic" />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 5,
+  &quot;fromUser&quot;: false
+}</component>
+  <component name="ProjectId" id="3HsuWGluCgHSRDGSiaBrNGYeZpj" />
+  <component name="ProjectLevelVcsManager">
+    <ConfirmationsSetting value="2" id="Add" />
+  </component>
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;C/C++ File.main.cpp.executor&quot;: &quot;Run&quot;,
+    &quot;CidrDebugProfileConversion&quot;: &quot;true&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;Python.0_chose_data.executor&quot;: &quot;Run&quot;,
+    &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.RadMigrateCodeStyle&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.cidr.known.project.marker&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.readMode.enableVisualFormatting&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;cf.first.check.clang-format&quot;: &quot;false&quot;,
+    &quot;cidr.known.project.marker&quot;: &quot;true&quot;,
+    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
+    &quot;com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1&quot;: &quot;true&quot;,
+    &quot;dart.analysis.tool.window.visible&quot;: &quot;false&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;/home/antoniopgr/Codes/QuantSearch/cpp&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.jshint&quot;: &quot;&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;project.structure.last.edited&quot;: &quot;Project&quot;,
+    &quot;project.structure.proportion&quot;: &quot;0.0&quot;,
+    &quot;project.structure.side.proportion&quot;: &quot;0.0&quot;,
+    &quot;python.packages.toolwindow.project.migrated.to.right.top.v2&quot;: &quot;true&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;language.cpp&quot;,
+    &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;
+  }
+}</component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/src/CppApproach" />
+      <recent name="$PROJECT_DIR$/src/CppApproach/_DATA" />
+      <recent name="$PROJECT_DIR$/src/2_FinancialNetworkApproach/data" />
+      <recent name="$PROJECT_DIR$/notes" />
+      <recent name="$PROJECT_DIR$/src/0_data_collect" />
+    </key>
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/src/CppApproach" />
+      <recent name="$PROJECT_DIR$/src/2_FinancialNetworks/_DATA/correlations" />
+      <recent name="$PROJECT_DIR$/src/2_FinancialNetworks/_DATA" />
+      <recent name="$PROJECT_DIR$/notes" />
+      <recent name="$PROJECT_DIR$/src" />
+    </key>
+  </component>
+  <component name="RunManager">
+    <configuration default="true" type="CMakeRunConfiguration" factoryName="Application" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true">
+      <method v="2">
+        <option name="com.jetbrains.cidr.execution.CidrBuildBeforeRunTaskProvider$BuildBeforeRunTask" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="main.cpp" type="CppFileRunConfiguration" factoryName="CppFileRunConfiguration" nameIsGenerated="true" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true" PROJECT_NAME="QuantSearch" TARGET_NAME="main.cpp" CONFIG_NAME="main.cpp">
+      <option name="sourceFile" value="$PROJECT_DIR$/src/CppApproach/main.cpp" />
+      <method v="2">
+        <option name="com.jetbrains.cidr.cpp.runfile.CppFileBuildBeforeRunTaskProvider$BasicBuildBeforeRunTask" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="main.cpp" type="CppFileRunConfiguration" factoryName="CppFileRunConfiguration" nameIsGenerated="true" REDIRECT_INPUT="false" ELEVATE="false" USE_EXTERNAL_CONSOLE="false" EMULATE_TERMINAL="false" PASS_PARENT_ENVS_2="true" PROJECT_NAME="QuantSearch" TARGET_NAME="main.cpp" CONFIG_NAME="main.cpp">
+      <option name="sourceFile" value="$PROJECT_DIR$/src/CppApproach/main.cpp" />
+      <method v="2">
+        <option name="com.jetbrains.cidr.cpp.runfile.CppFileBuildBeforeRunTaskProvider$BasicBuildBeforeRunTask" enabled="true" />
+      </method>
+    </configuration>
+  </component>
+  <component name="SelectedDebugProfileService">{
+  &quot;profileIdByStamp&quot;: [
+    {
+      &quot;first&quot;: {
+        &quot;##RUN_CONFIGURATION##&quot;: &quot;C/C++ File.main.cpp&quot;
+      },
+      &quot;second&quot;: &quot;4bfdc121-6988-497d-8363-267b418a2358&quot;
+    }
+  ],
+  &quot;modificationCount&quot;: 3
+}</component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-jdk-30f59d01ecdd-a203e0a19954-intellij.indexing.shared.core-IU-262.10968.63" />
+        <option value="bundled-js-predefined-d6986cc7102b-4abd2a77f808-JavaScript-IU-262.10968.63" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="855f448b-3b8e-4212-b232-4fc1471a61f6" name="Changes" comment="" />
+      <created>1786669127834</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1786669127834</updated>
+      <workItem from="1786669128847" duration="2914000" />
+      <workItem from="1786738777517" duration="5491000" />
+      <workItem from="1786754105642" duration="1769000" />
+      <workItem from="1786760997167" duration="3559000" />
+      <workItem from="1786924481204" duration="3557000" />
+      <workItem from="1787422719921" duration="2040000" />
+      <workItem from="1787580219793" duration="5603000" />
+      <workItem from="1787625008106" duration="2306000" />
+      <workItem from="1788388449918" duration="7479000" />
+      <workItem from="1788402504556" duration="78000" />
+      <workItem from="1788468164069" duration="204000" />
+      <workItem from="1788621817912" duration="2217000" />
+      <workItem from="1788625140574" duration="1612000" />
+      <workItem from="1788907440316" duration="151000" />
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="VCPKGProject">
+    <isAutomaticCheckingOnLaunch value="false" />
+    <isAutomaticFoundErrors value="true" />
+    <isAutomaticReloadCMake value="true" />
+    <isAutomaticBootstrapAfterUpdate value="false" />
+  </component>
+  <component name="XSLT-Support.FileAssociations.UIState">
+    <expand />
+    <select />
+  </component>
+  <component name="com.intellij.coverage.CoverageDataManagerImpl">
+    <SUITE FILE_PATH="coverage/QuantSearch$0_chose_data.coverage" NAME="0_chose_data Coverage Results" MODIFIED="1787581745300" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/src/2_Convolutional" />
+  </component>
+</project>
